@@ -1,24 +1,19 @@
 #include <stdio.h>
+#include <string.h> // 문자열 함수(strcpy 등)를 사용하기 위해 추가합니다.
 
 int main(void) {
-    int i = 0;
-    char str[4]; // 글자 4개가 들어갈 수 있는 공간을 만듭니다.
+    // 원본 문자열을 준비합니다.
+    char src[] = "The worst things to eat before you sleep";
     
-    str[0] = 'a';
-    str[1] = 'b';
-    str[2] = 'c';
-    str[3] = '\0'; // 이것이 바로 '여기서 글자가 끝난다'는 표시(NULL 문자)입니다![cite: 54, 66]
+    // 복사해서 담을 넉넉한 빈 공간(100칸)을 준비합니다[cite: 67].
+    char dst[100];
     
-    // 방법 1: %s를 써서 문자열 전체를 한 번에 출력합니다[cite: 66].
-    printf("%s\n", str); 
+    // strcpy(도착지, 원본) 순서로 적어줍니다[cite: 67].
+    // src의 내용을 dst 공간으로 복사합니다.
+    strcpy(dst, src);
     
-    // 방법 2: 교수님의 문제 부분! 끝 표시('\0')가 나올 때까지 하나씩 출력해 봅니다[cite: 66].
-    // 현재 문자(str[i])가 맨 끝('\0')이 아닐 동안( != ) 계속 반복합니다.
-    while (str[i] != '\0') {
-        printf("%c", str[i]); // %c를 써서 현재 문자를 하나 출력합니다.
-        i++; // 다음 문자를 확인하기 위해 i를 1 증가시킵니다.
-    }
-    printf("\n"); // 다 출력하고 나서 보기 좋게 줄을 한 번 바꿔줍니다.
+    // 빈 공간이었던 dst에 복사가 잘 되었는지 출력해서 확인합니다[cite: 67].
+    printf("copied string: %s\n", dst);
     
     return 0;
 }
